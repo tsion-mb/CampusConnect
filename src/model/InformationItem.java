@@ -1,18 +1,23 @@
-package campusconnect.model;
+package model;
 
 /**
- * Abstract parent class for all campus information.
- * Subclasses must say which category they belong to by overriding getCategory().
+ * Abstract parent class for all campus information records.
+ * Contains the common fields and methods shared by its subclasses.
+ *
+ * @author CampusConnect Team
  */
 public abstract class InformationItem {
 
     private int id;
     private String title;
-    private String keywords;   // comma-separated, e.g. "borrow,books,library"
+    private String keywords;
     private String answer;
-    private String source;     // where the information came from (office, website, etc.)
+    private String source;
 
-    public InformationItem(int id, String title, String keywords, String answer, String source) {
+    // Constructor
+    public InformationItem(int id, String title, String keywords,
+                           String answer, String source) {
+
         this.id = id;
         this.title = title;
         this.keywords = keywords;
@@ -20,8 +25,7 @@ public abstract class InformationItem {
         this.source = source;
     }
 
-    // ----- Getters -----
-
+    // Getters
     public int getId() {
         return id;
     }
@@ -42,7 +46,10 @@ public abstract class InformationItem {
         return source;
     }
 
-    // ----- Setters (id is not changeable once created) -----
+    // Setters
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public void setTitle(String title) {
         this.title = title;
@@ -60,13 +67,6 @@ public abstract class InformationItem {
         this.source = source;
     }
 
-    /**
-     * Each subclass returns its own category label.
-     */
+    // Abstract method
     public abstract String getCategory();
-
-    @Override
-    public String toString() {
-        return "[" + getCategory() + "] " + title + " (id=" + id + ")";
-    }
 }
