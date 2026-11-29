@@ -1,0 +1,56 @@
+/**
+ * Main class for ChatbotJ, a simple rule-based Java chatbot.
+ * Stores the pattern-response pairs used to match user input and generate replies.
+ */
+public class Rules {
+
+    /**
+     * Predefined rule table mapping regular expression patterns to fixed chatbot responses.
+     *
+     * Structure: Each row is a {pattern, response} pair:
+     *   - Index 0: Regex pattern matched against the user's message.
+     *   - Index 1: Static reply returned when the pattern matches.
+     *
+     * Evaluation order:
+     *   - Rules are evaluated sequentially from top to bottom; the first match wins.
+     *   - More specific intents (e.g., "help", "your name") are placed above broader
+     *     greetings (e.g., "hello") so a message like "hi, help me" triggers the help rule.
+     *
+     * Regex notes:
+     *   - "\\b" enforces word boundaries so short keywords (e.g., "hi") do not accidentally
+     *     match inside longer words (e.g., "this" or "which").
+     *   - "(a|b)" matches any of the pipe-separated alternatives.
+     *   - Patterns are lowercase, assuming user input is normalized to lowercase (or matched
+     *     case-insensitively) before evaluation.
+     */
+    private static final String[][] RULES = {
+            // Help / command discovery: lists supported prompts and exit keywords.
+            {"\\b(help|commands)\\b", "Try: hello, how are you, what is your name, "
+                    + "what is Java, tell me a joke, or thanks. Type bye, exit, or quit to leave."},
+
+            // Identity: introduces the bot when asked for its name or identity.
+            {"\\b(your name|who are you)\\b", "I'm ChatbotJ, a simple rule-based Java chatbot."},
+
+            // Small talk: responds to status check-ins.
+            {"\\bhow are you\\b", "I'm ready to chat! How can I help you?"},
+
+            // Capabilities: explains that the bot uses static rule matching rather than machine learning.
+            {"\\b(what can you do|how do you work)\\b", "I match your message against predefined "
+                    + "rules and return a fixed response. I do not learn. Type help for examples."},
+
+            // Topic-specific knowledge: brief description of Java.
+            {"\\bjava\\b", "Java is a programming language used to build applications. "
+                    + "This chatbot is written in Java!"},
+
+            // Entertainment: returns a programming joke.
+            {"\\b(joke|jokes)\\b", "Why do programmers prefer dark mode? Because light attracts bugs!"},
+
+            // Politeness: acknowledges expressions of gratitude.
+            {"\\b(thanks|thank you)\\b", "You're welcome!"},
+
+            // General greetings: placed last so greetings combined with a specific question
+            // (e.g., "hey, tell me a joke") match the more specific rule above first.
+            {"\\b(hello|hi|hey)\\b", "Hello! What would you like to talk about?"}
+    };
+
+}
