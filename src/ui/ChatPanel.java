@@ -157,7 +157,6 @@ public class ChatPanel extends JPanel {
         }
     }
 
-    // Temporary method for testing the interface
     public static void main(String[] args) {
 
         JFrame frame = new JFrame("CampusConnect");
