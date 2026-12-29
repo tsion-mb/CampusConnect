@@ -1,0 +1,5 @@
+out/
+.idea/
+*.iml
+database/campusconnect.db
+database/backups/
